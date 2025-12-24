@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block title %}
+{{get_text('admin_panel', lang)}} - {{get_text('products', lang)}}
+{% endblock title %}
+
+{% block body %}
+<div class="container-fluid mt-4 mb-5">
+  <div class="row">
+    <div class="col-md-2 admin-sidebar">
+      <h4 class="text-white">{{get_text('admin_panel', lang)}}</h4>
+      <hr style="background-color: #fff;">
+      <a href="/admin"><i class="fa fa-dashboard"></i> {{get_text('dashboard', lang)}}</a>
+      <a href="/admin/farmers"><i class="fa fa-users"></i> {{get_text('farmers', lang)}}</a>
+      <a href="/admin/products"><i class="fa fa-shopping-bag"></i> {{get_text('products', lang)}}</a>
+      <a href="/admin/purchases"><i class="fa fa-shopping-cart"></i> {{get_text('purchases', lang)}}</a>
+      <a href="/admin/reports"><i class="fa fa-bar-chart"></i> {{get_text('reports', lang)}}</a>
+      <a href="/"><i class="fa fa-home"></i> {{get_text('home', lang)}}</a>
+    </div>
+    
+    <div class="col-md-10">
+      <h2>{{get_text('products', lang)}} Management</h2>
+      <hr>
+      
+      {% with messages=get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+      {% for category, message in messages %}
+      <div class="alert alert-{{category}} alert-dismissible fade show" role="alert">
+          {{message}}
+          <button type="button" class="close" data-dismiss="alert">&times;</button>
+      </div>
+      {% endfor %}
+      {% endif %}
+      {% endwith %}
+      
+      <a href="/addagroproduct" class="btn btn-primary mb-3"><i class="fa fa-plus"></i> Add New Product</a>
+      
+      <div class="card">
+        <div class="card-body">
+          <table class="table table-bordered table-hover">
+            <thead class="thead-dark">
+              <tr>
+                <th>ID</th>
+                <th>{{get_text('product_name', lang)}}</th>
+                <th>Description</th>
+                <th>{{get_text('price', lang)}}</th>
+                <th>{{get_text('farmer', lang)}}</th>
+                <th>{{get_text('email', lang)}}</th>
+                <th>{{get_text('actions', lang)}}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for p in products %}
+              <tr>
+                <td>{{p.pid}}</td>
+                <td>{{p.productname}}</td>
+                <td>{{p.productdesc[:50]}}...</td>
+                <td>₹{{p.price}}</td>
+                <td>{{p.username}}</td>
+                <td>{{p.email}}</td>
+                <td>
+                  <a href="/product/{{p.pid}}" class="btn btn-sm btn-info"><i class="fa fa-eye"></i></a>
+                  <a href="/admin/delete_product/{{p.pid}}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')"><i class="fa fa-trash"></i></a>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock body %}

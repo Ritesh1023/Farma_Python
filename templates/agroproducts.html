@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% block title %}
+{{get_text('agro_products', lang)}}
+{% endblock title %}
+
+{% block body %}
+<div class="container-fluid" style="background: transparent; padding: 40px 20px;">
+  
+  <!-- Hero Section with White Background -->
+  <div class="text-center mb-5" style="background: white; padding: 50px 30px; border-radius: 30px; box-shadow: 0 20px 60px rgba(0,0,0,0.15); animation: fadeInUp 0.8s ease-out;">
+    <div style="display: inline-block; background: linear-gradient(135deg, #2ecc71, #27ae60); padding: 15px 40px; border-radius: 50px; margin-bottom: 20px;">
+      <h1 style="color: white; font-size: 2.5rem; font-weight: 800; margin: 0;">
+        🌾 {{get_text('our_best_products', lang)}} 🌾
+      </h1>
+    </div>
+    <p style="color: #2c3e50; font-size: 1.3rem; font-weight: 600; margin: 0;">
+      Fresh from our farms to your table
+    </p>
+  </div>
+  
+  {% with messages=get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  {% for category, message in messages %}
+  <div class="alert alert-{{category}} alert-dismissible fade show" role="alert" style="max-width: 800px; margin: 0 auto 30px;">
+      {{message}}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+  </div>
+  {% endfor %}
+  {% endif %}
+  {% endwith %}
+
+  <div class="container">
+    <div class="row">
+      {% for p in query %}
+      <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+        <div class="card product-card h-100" style="border-radius: 20px; overflow: hidden;">
+          <!-- Product Image -->
+          <div style="height: 250px; overflow: hidden; background: #f8f9fa; position: relative;">
+            {% if p.image and p.image != 'default.jpg' %}
+            <img src="/static/uploads/products/{{p.image}}" alt="{{p.productname}}" style="width: 100%; height: 100%; object-fit: cover;">
+            {% else %}
+            <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #2ecc71, #27ae60);">
+              <i class="fa fa-leaf" style="font-size: 4rem; color: white;"></i>
+            </div>
+            {% endif %}
+            <div style="position: absolute; top: 10px; right: 10px; background: rgba(46, 204, 113, 0.9); color: white; padding: 5px 15px; border-radius: 20px; font-weight: 700;">
+              <i class="fa fa-tag"></i> ₹{{p.price}}
+            </div>
+          </div>
+          
+          <div class="card-body" style="padding: 25px;">
+            <h5 class="card-title" style="color: #2ecc71; font-weight: 700; font-size: 1.5rem; margin-bottom: 15px;">
+              {{p.productname}}
+            </h5>
+            
+            <p class="card-text" style="color: #555; line-height: 1.6; min-height: 60px; margin-bottom: 15px;">
+              {{p.productdesc[:100]}}{% if p.productdesc|length > 100 %}...{% endif %}
+            </p>
+            
+            <div style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin: 15px 0;">
+              <p class="mb-2" style="color: #2c3e50;">
+                <i class="fa fa-user-circle" style="color: #2ecc71;"></i> 
+                <strong>{{get_text('farmer', lang)}}:</strong> {{p.username}}
+              </p>
+              <p class="mb-0" style="color: #2c3e50; font-size: 0.9rem;">
+                <i class="fa fa-envelope" style="color: #3498db;"></i> 
+                {{p.email}}
+              </p>
+            </div>
+            
+            <div class="d-flex justify-content-between mt-3">
+              <a href="/product/{{p.pid}}" class="btn btn-info" style="flex: 1; margin-right: 10px;">
+                <i class="fa fa-eye"></i> {{get_text('view_details', lang)}}
+              </a>
+              {% if current_user.is_authenticated %}
+              <a href="/purchase/{{p.pid}}" class="btn btn-success" style="flex: 1;">
+                <i class="fa fa-shopping-cart"></i> {{get_text('buy_now', lang)}}
+              </a>
+              {% else %}
+              <a href="/login" class="btn btn-warning" style="flex: 1;">
+                <i class="fa fa-sign-in"></i> Login to Buy
+              </a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    
+    {% if not query %}
+    <div class="text-center" style="padding: 60px 20px; background: white; border-radius: 30px; box-shadow: 0 20px 60px rgba(0,0,0,0.15);">
+      <i class="fa fa-inbox" style="font-size: 5rem; color: #ccc;"></i>
+      <h3 style="color: #2c3e50; margin-top: 20px; font-weight: 700;">No products available yet</h3>
+      <p style="color: #555;">Check back soon for fresh products!</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<style>
+  .product-card {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .product-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(46, 204, 113, 0.2), transparent);
+    transition: left 0.5s ease;
+  }
+  
+  .product-card:hover::before {
+    left: 100%;
+  }
+</style>
+{% endblock body %}

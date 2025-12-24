@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block title %}
+{{get_text('buy_now', lang)}} - {{product.productname}}
+{% endblock title %}
+
+{% block body %}
+<div class="container mt-5 mb-5">
+  <div class="row">
+    <div class="col-md-8 offset-md-2">
+      <h3 class="text-center mb-4">{{get_text('submit_purchase', lang)}}</h3>
+      
+      <div class="card shadow">
+        <div class="card-body">
+          <div class="alert alert-info">
+            <h5>{{get_text('product_name', lang)}}: {{product.productname}}</h5>
+            <p>{{get_text('price', lang)}}: ₹{{product.price}} per unit</p>
+            <p>{{get_text('farmer', lang)}}: {{product.username}}</p>
+          </div>
+          
+          <form action="/purchase/{{product.pid}}" method="post">
+            <div class="form-group">
+              <label for="buyer_name">{{get_text('buyer_name', lang)}} *</label>
+              <input type="text" class="form-control" name="buyer_name" id="buyer_name" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="buyer_email">{{get_text('buyer_email', lang)}} *</label>
+              <input type="email" class="form-control" name="buyer_email" id="buyer_email" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="buyer_phone">{{get_text('buyer_phone', lang)}} *</label>
+              <input type="tel" class="form-control" name="buyer_phone" id="buyer_phone" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="buyer_address">{{get_text('buyer_address', lang)}} *</label>
+              <textarea class="form-control" name="buyer_address" id="buyer_address" rows="3" required></textarea>
+            </div>
+            
+            <div class="form-group">
+              <label for="quantity">{{get_text('quantity', lang)}} *</label>
+              <input type="number" class="form-control" name="quantity" id="quantity" min="1" value="1" required onchange="calculateTotal()">
+            </div>
+            
+            <div class="alert alert-success">
+              <h5>{{get_text('total_price', lang)}}: ₹<span id="total_price">{{product.price}}</span></h5>
+            </div>
+            
+            <button type="submit" class="btn btn-success btn-lg btn-block">
+              <i class="fa fa-check"></i> {{get_text('submit_purchase', lang)}}
+            </button>
+            <a href="/product/{{product.pid}}" class="btn btn-secondary btn-block mt-2">
+              <i class="fa fa-arrow-left"></i> Back
+            </a>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function calculateTotal() {
+  var quantity = document.getElementById('quantity').value;
+  var price = {{product.price}};
+  var total = quantity * price;
+  document.getElementById('total_price').innerText = total;
+}
+</script>
+{% endblock body %}

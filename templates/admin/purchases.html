@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block title %}
+{{get_text('admin_panel', lang)}} - {{get_text('purchases', lang)}}
+{% endblock title %}
+
+{% block body %}
+<div class="container-fluid mt-4 mb-5">
+  <div class="row">
+    <div class="col-md-2 admin-sidebar">
+      <h4 class="text-white">{{get_text('admin_panel', lang)}}</h4>
+      <hr style="background-color: #fff;">
+      <a href="/admin"><i class="fa fa-dashboard"></i> {{get_text('dashboard', lang)}}</a>
+      <a href="/admin/farmers"><i class="fa fa-users"></i> {{get_text('farmers', lang)}}</a>
+      <a href="/admin/products"><i class="fa fa-shopping-bag"></i> {{get_text('products', lang)}}</a>
+      <a href="/admin/purchases"><i class="fa fa-shopping-cart"></i> {{get_text('purchases', lang)}}</a>
+      <a href="/admin/reports"><i class="fa fa-bar-chart"></i> {{get_text('reports', lang)}}</a>
+      <a href="/"><i class="fa fa-home"></i> {{get_text('home', lang)}}</a>
+    </div>
+    
+    <div class="col-md-10">
+      <h2>{{get_text('purchases', lang)}} Management</h2>
+      <hr>
+      
+      {% with messages=get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+      {% for category, message in messages %}
+      <div class="alert alert-{{category}} alert-dismissible fade show" role="alert">
+          {{message}}
+          <button type="button" class="close" data-dismiss="alert">&times;</button>
+      </div>
+      {% endfor %}
+      {% endif %}
+      {% endwith %}
+      
+      <div class="card">
+        <div class="card-body">
+          <table class="table table-bordered table-hover">
+            <thead class="thead-dark">
+              <tr>
+                <th>ID</th>
+                <th>{{get_text('product_name', lang)}}</th>
+                <th>{{get_text('buyer_name', lang)}}</th>
+                <th>{{get_text('buyer_email', lang)}}</th>
+                <th>{{get_text('buyer_phone', lang)}}</th>
+                <th>{{get_text('quantity', lang)}}</th>
+                <th>{{get_text('total_price', lang)}}</th>
+                <th>Date</th>
+                <th>{{get_text('status', lang)}}</th>
+                <th>{{get_text('actions', lang)}}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for p in purchases %}
+              <tr>
+                <td>{{p.purchase_id}}</td>
+                <td>{{p.product_name}}</td>
+                <td>{{p.buyer_name}}</td>
+                <td>{{p.buyer_email}}</td>
+                <td>{{p.buyer_phone}}</td>
+                <td>{{p.quantity}}</td>
+                <td>₹{{p.total_price}}</td>
+                <td>{{p.purchase_date.strftime('%Y-%m-%d')}}</td>
+                <td>
+                  {% if p.status == 'Pending' %}
+                  <strong style="color: #f39c12; font-size: 15px; background: #fff3cd; padding: 6px 12px; border-radius: 8px; display: inline-block;">⏳ {{p.status}}</strong>
+                  {% elif p.status == 'Approved' %}
+                  <strong style="color: #27ae60; font-size: 15px; background: #d4edda; padding: 6px 12px; border-radius: 8px; display: inline-block;">✓ {{p.status}}</strong>
+                  {% else %}
+                  <strong style="color: #e74c3c; font-size: 15px; background: #f8d7da; padding: 6px 12px; border-radius: 8px; display: inline-block;">✗ {{p.status}}</strong>
+                  {% endif %}
+                </td>
+                <td>
+                  <div class="btn-group">
+                    <a href="/admin/update_purchase_status/{{p.purchase_id}}/Approved" class="btn btn-sm btn-success" title="Approve"><i class="fa fa-check"></i></a>
+                    <a href="/admin/update_purchase_status/{{p.purchase_id}}/Rejected" class="btn btn-sm btn-danger" title="Reject"><i class="fa fa-times"></i></a>
+                  </div>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock body %}

@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block title %}
+{{get_text('admin_panel', lang)}} - {{get_text('reports', lang)}}
+{% endblock title %}
+
+{% block body %}
+<div class="container-fluid mt-4 mb-5">
+  <div class="row">
+    <div class="col-md-2 admin-sidebar">
+      <h4 class="text-white">{{get_text('admin_panel', lang)}}</h4>
+      <hr style="background-color: #fff;">
+      <a href="/admin"><i class="fa fa-dashboard"></i> {{get_text('dashboard', lang)}}</a>
+      <a href="/admin/farmers"><i class="fa fa-users"></i> {{get_text('farmers', lang)}}</a>
+      <a href="/admin/products"><i class="fa fa-shopping-bag"></i> {{get_text('products', lang)}}</a>
+      <a href="/admin/purchases"><i class="fa fa-shopping-cart"></i> {{get_text('purchases', lang)}}</a>
+      <a href="/admin/reports"><i class="fa fa-bar-chart"></i> {{get_text('reports', lang)}}</a>
+      <a href="/"><i class="fa fa-home"></i> {{get_text('home', lang)}}</a>
+    </div>
+    
+    <div class="col-md-10">
+      <h2>{{get_text('reports', lang)}}</h2>
+      <hr>
+      
+      <div class="row">
+        <div class="col-md-6">
+          <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+              <h5>{{get_text('sales_report', lang)}}</h5>
+            </div>
+            <div class="card-body">
+              <table class="table table-striped">
+                <thead>
+                  <tr>
+                    <th>{{get_text('product_name', lang)}}</th>
+                    <th>{{get_text('quantity', lang)}} Sold</th>
+                    <th>{{get_text('revenue', lang)}}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for ps in product_sales %}
+                  <tr>
+                    <td>{{ps.product_name}}</td>
+                    <td>{{ps.total_quantity}}</td>
+                    <td>₹{{ps.total_revenue}}</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-6">
+          <div class="card mb-4">
+            <div class="card-header bg-success text-white">
+              <h5>{{get_text('farming_distribution', lang)}}</h5>
+            </div>
+            <div class="card-body">
+              <table class="table table-striped">
+                <thead>
+                  <tr>
+                    <th>Farming Type</th>
+                    <th>Number of {{get_text('farmers', lang)}}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for fd in farming_distribution %}
+                  <tr>
+                    <td>{{fd.farming_type}}</td>
+                    <td>{{fd.count}}</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock body %}

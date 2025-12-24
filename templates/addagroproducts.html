@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% block title %}
+Add Product - Farm Management System
+{% endblock title %}
+
+{% block body %}
+<div class="container" style="max-width: 700px; margin-top: 40px; margin-bottom: 60px;">
+  
+  <div class="card" style="border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.15); border: none;">
+    <div style="background: linear-gradient(135deg, #2ecc71, #27ae60); padding: 30px; text-align: center; border-radius: 20px 20px 0 0;">
+      <i class="fa fa-plus-circle" style="font-size: 3rem; color: white; margin-bottom: 10px;"></i>
+      <h3 style="color: white; font-weight: 700; margin: 0;">Add New Product</h3>
+      <p style="color: rgba(255,255,255,0.9); margin: 5px 0 0;">Share your amazing agricultural products</p>
+    </div>
+    
+    <div class="card-body" style="padding: 40px;">
+      
+      {% with messages=get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+      {% for category, message in messages %}
+      <div class="alert alert-{{category}} alert-dismissible fade show" role="alert">
+          {{message}}
+          <button type="button" class="close" data-dismiss="alert">&times;</button>
+      </div>
+      {% endfor %}
+      {% endif %}
+      {% endwith %}
+      
+      <form action="/addagroproduct" method="post" enctype="multipart/form-data">
+        
+        <div class="form-group">
+          <label for="username" style="font-weight: 600; color: #2c3e50;">
+            <i class="fa fa-user"></i> Farmer Name
+          </label>
+          <input type="text" class="form-control" name="username" value="{{current_user.username}}" readonly style="background: #f8f9fa; padding: 12px; border-radius: 10px;">
+        </div>
+        
+        <div class="form-group">
+          <label for="email" style="font-weight: 600; color: #2c3e50;">
+            <i class="fa fa-envelope"></i> Farmer Email
+          </label>
+          <input type="email" class="form-control" name="email" value="{{current_user.email}}" readonly style="background: #f8f9fa; padding: 12px; border-radius: 10px;">
+        </div>
+        
+        <div class="form-group">
+          <label for="productname" style="font-weight: 600; color: #2c3e50;">
+            <i class="fa fa-leaf"></i> Product Name *
+          </label>
+          <input type="text" class="form-control" name="productname" id="productname" placeholder="e.g., Organic Tomatoes" required style="padding: 12px; border-radius: 10px;">
+        </div>
+        
+        <div class="form-group">
+          <label for="productdesc" style="font-weight: 600; color: #2c3e50;">
+            <i class="fa fa-align-left"></i> Product Description *
+          </label>
+          <textarea class="form-control" name="productdesc" id="productdesc" rows="4" placeholder="Describe your product..." required style="padding: 12px; border-radius: 10px;"></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label for="price" style="font-weight: 600; color: #2c3e50;">
+            <i class="fa fa-tag"></i> Price (₹) *
+          </label>
+          <input type="number" class="form-control" name="price" id="price" placeholder="Enter price" required style="padding: 12px; border-radius: 10px;">
+        </div>
+        
+        <div class="form-group">
+          <label for="image" style="font-weight: 600; color: #2c3e50;">
+            <i class="fa fa-camera"></i> Product Image
+          </label>
+          <div style="border: 2px dashed #2ecc71; border-radius: 10px; padding: 20px; text-align: center; background: #f8fff9;">
+            <i class="fa fa-cloud-upload" style="font-size: 2.5rem; color: #2ecc71; margin-bottom: 10px;"></i>
+            <p style="color: #555; margin-bottom: 10px;">Click to upload or drag and drop</p>
+            <input type="file" class="form-control-file" name="image" id="image" accept="image/*" onchange="previewImage(event)" style="margin: 0 auto;">
+            <small style="color: #777;">Supported: JPG, PNG, GIF, WEBP (Max 16MB)</small>
+          </div>
+          <div id="imagePreview" style="margin-top: 15px; text-align: center; display: none;">
+            <img id="preview" src="" style="max-width: 100%; max-height: 300px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+          </div>
+        </div>
+        
+        <button type="submit" class="btn btn-success btn-lg btn-block" style="margin-top: 30px; padding: 15px; font-weight: 700; border-radius: 10px;">
+          <i class="fa fa-check-circle"></i> Add Product
+        </button>
+        
+        <a href="/agroproducts" class="btn btn-outline-secondary btn-block" style="margin-top: 10px; padding: 12px; border-radius: 10px; font-weight: 600;">
+          <i class="fa fa-arrow-left"></i> Cancel
+        </a>
+        
+      </form>
+      
+    </div>
+  </div>
+  
+</div>
+
+<script>
+function previewImage(event) {
+  const file = event.target.files[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      document.getElementById('preview').src = e.target.result;
+      document.getElementById('imagePreview').style.display = 'block';
+    }
+    reader.readAsDataURL(file);
+  }
+}
+</script>
+
+{% endblock body %}
