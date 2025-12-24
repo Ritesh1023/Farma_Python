@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🌾 Farm Management System
 
 ![Python](https://img.shields.io/badge/Python-3.8%2B-blue)
@@ -167,3 +168,6 @@ The Farm Management System employs a relational database model using MySQL/Maria
 ---
 
 Thank you for using the Farm Management System! We hope it helps streamline your farming operations and improve your agricultural business.
+=======
+# Farma_Python
+>>>>>>> 3375a0cc9fa7836369ba04923f00f13b2d2bba31
